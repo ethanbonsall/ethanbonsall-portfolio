@@ -1,31 +1,85 @@
 const Education = () => {
   return (
     <section
-      className="bg-background text-text px-4 sm:px-8 md:px-12 lg:px-16 xl:px-20 py-12 md:py-16 w-full max-w-full overflow-hidden scroll-mt-24"
+      className="bg-background text-text px-4 sm:px-8 lg:px-12 py-14 md:py-20 w-full scroll-mt-24"
       id="education"
     >
-      <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl 2xl:text-7xl font-bold mb-4">
-        <span className="gradient-text">Education</span>
-      </h1>
+      <div className="max-w-6xl mx-auto">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-8 md:mb-10">
+          <span className="gradient-text">Education</span>
+        </h2>
 
-      <div className="glass-card rounded-xl md:rounded-2xl p-4 sm:p-6 md:p-8 max-w-4xl w-full">
-        <div className="flex items-start gap-3 md:gap-4">
-          <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
-          <div className="flex-1 min-w-0">
-            <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl 2xl:text-4xl font-bold text-primary mb-2 break-words">
-              University of North Carolina at Chapel Hill
-            </h2>
-            <p className="text-base sm:text-lg md:text-xl 2xl:text-2xl mb-2 break-words">
-              Bachelor of Science in Computer Science & Data Science
-            </p>
-            <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm md:text-base mt-2 text-text/80">
-              <span>Aug 2023 – May 2027</span>
-             
-            </div>
-            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 sm:gap-4 mt-4 text-text/80 text-sm sm:text-base">
-              <div className="flex items-center gap-2">
-                <span className="font-semibold">GPA: 3.8</span>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Degree card */}
+          <div className="glass-card rounded-2xl p-6 sm:p-8 lg:col-span-2 flex flex-col justify-between">
+            <div>
+              <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
+                <div>
+                  <h3 className="text-xl sm:text-2xl font-bold text-primary">
+                    University of North Carolina at Chapel Hill
+                  </h3>
+                  <p className="text-sm text-text/60 font-mono mt-1">
+                    Chapel Hill, NC &middot; Aug 2023 – May 2027
+                  </p>
+                </div>
+
+                <span className="shrink-0 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-3 py-1 text-xs font-mono font-semibold text-emerald-300">
+                  3.7 GPA
+                </span>
               </div>
+
+              <p className="text-base sm:text-lg font-medium text-text mt-3">
+                B.S. in Computer Science &amp; B.S. in Data Science
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2 mt-6 pt-4 border-t border-white/[0.06]">
+              <span className="rounded-md border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-mono text-text/80">
+                Dean&apos;s List (2023–2027)
+              </span>
+            </div>
+          </div>
+
+          {/* University Leadership card */}
+          <div className="glass-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div className="text-xs font-mono uppercase tracking-wider text-text/55 mb-1">
+                University Leadership
+              </div>
+              <h3 className="text-lg sm:text-xl font-bold text-primary">
+                Project Manager
+              </h3>
+              <p className="text-sm font-medium text-text/85 mt-0.5 mb-3">
+                Computer Science &amp; Social Good
+              </p>
+
+              <ul className="space-y-2 text-sm text-text/75 leading-relaxed">
+                <li className="flex items-start gap-2">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400/70" />
+                  <span>
+                    Led development of a pet adoption platform integrating a
+                    React frontend with Python &amp; FastAPI backend services.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400/70" />
+                  <span>
+                    Built automated web scraping and data processing pipelines to
+                    maintain adoption records in a relational database.
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5 mt-5 pt-4 border-t border-white/[0.06]">
+              {["React", "Python", "FastAPI", "SQL"].map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-0.5 text-xs font-mono text-text/75"
+                >
+                  {tech}
+                </span>
+              ))}
             </div>
           </div>
         </div>
@@ -33,4 +87,5 @@ const Education = () => {
     </section>
   );
 };
+
 export default Education;

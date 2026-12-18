@@ -10,6 +10,21 @@ const config = {
 	],
 	theme: {
 		extend: {
+			fontFamily: {
+				sans: [
+					"Plus Jakarta Sans",
+					"system-ui",
+					"-apple-system",
+					"BlinkMacSystemFont",
+					"sans-serif",
+				],
+				mono: [
+					"JetBrains Mono",
+					"ui-monospace",
+					"SFMono-Regular",
+					"monospace",
+				],
+			},
 			colors: {
 				text: "hsl(var(--text) / <alpha-value>)",
 				background: "hsl(var(--background) / <alpha-value>)",

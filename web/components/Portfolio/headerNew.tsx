@@ -4,13 +4,15 @@ import profilePic from "@/public/assets/image.jpeg";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
-const SIDE_INSET_VW = 14;
-// Distance from the viewport center to each element's resting inset, used to
-// park both halves on top of each other before they split apart.
-const CENTER_SHIFT_VW = 50 - SIDE_INSET_VW;
+const MIN_SIDE_INSET_VW = 8;
+const HERO_HALF_WIDTH_PX = 438;
+// Keep the hero content tightly grouped in the center on wide screens while
+// guaranteeing the avatar starts at exact 50vw before the split animation.
+const SIDE_INSET_CSS = `max(${MIN_SIDE_INSET_VW}vw, calc(50vw - ${HERO_HALF_WIDTH_PX}px))`;
+const CENTER_SHIFT_CSS = `min(${50 - MIN_SIDE_INSET_VW}vw, ${HERO_HALF_WIDTH_PX}px)`;
 const EASE = [0.16, 1, 0.3, 1] as const;
 const EASE_CSS = "cubic-bezier(0.16, 1, 0.3, 1)";
-const SLIDE_DURATION = 2.4;
+const SLIDE_DURATION = 1.8;
 const TEXT_FADE_DELAY = 0.1;
 
 const Header = () => {
@@ -18,50 +20,31 @@ const Header = () => {
   const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
-    const revealTimer = setTimeout(() => setRevealed(true), 900);
+    const revealTimer = setTimeout(() => setRevealed(true), 650);
     return () => clearTimeout(revealTimer);
   }, []);
 
   useEffect(() => {
     if (!revealed) return;
 
-    const duration = 2000;
-    const steps = 60;
+    const duration = 1500;
+    const steps = 50;
     const interval = duration / steps;
-
-    const targets = { projects: 10, experience: 3, tech: 15 };
-    let current = { projects: 0, experience: 0, tech: 0 };
+    const targets = { projects: 11, experience: 3, tech: 20 };
+    let step = 0;
 
     const timer = setInterval(() => {
-      const increment = {
-        projects: targets.projects / steps,
-        experience: targets.experience / steps,
-        tech: targets.tech / steps,
-      };
-
-      current = {
-        projects: Math.min(
-          current.projects + increment.projects,
-          targets.projects
-        ),
-        experience: Math.min(
-          current.experience + increment.experience,
-          targets.experience
-        ),
-        tech: Math.min(current.tech + increment.tech, targets.tech),
-      };
+      step += 1;
+      const progress = Math.min(step / steps, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
 
       setStats({
-        projects: Math.floor(current.projects),
-        experience: Math.floor(current.experience),
-        tech: Math.floor(current.tech),
+        projects: Math.round(targets.projects * eased),
+        experience: Math.round(targets.experience * eased),
+        tech: Math.round(targets.tech * eased),
       });
 
-      if (
-        current.projects >= targets.projects &&
-        current.experience >= targets.experience &&
-        current.tech >= targets.tech
-      ) {
+      if (step >= steps) {
         clearInterval(timer);
         setStats(targets);
       }
@@ -72,12 +55,15 @@ const Header = () => {
 
   return (
     <section className="relative w-full max-w-full overflow-hidden animated-gradient tech-grid text-text h-[calc(100svh-var(--nav-height,4rem))]">
-      {/* Desktop — both start at true center, then split outward together */}
+      {/* Subtle bottom fade */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent" />
+
+      {/* Desktop — avatar starts dead-center in viewport, then slides left as text reveals */}
       <div
-        className="hidden md:flex h-full w-full items-center justify-between"
+        className="hidden md:flex h-full w-full items-center justify-between gap-8 lg:gap-12"
         style={{
-          paddingLeft: `${SIDE_INSET_VW}vw`,
-          paddingRight: `${SIDE_INSET_VW}vw`,
+          paddingLeft: SIDE_INSET_CSS,
+          paddingRight: SIDE_INSET_CSS,
         }}
       >
         <div
@@ -85,66 +71,65 @@ const Header = () => {
           style={{
             transform: revealed
               ? "translateX(0)"
-              : `translateX(calc(${CENTER_SHIFT_VW}vw - 50%))`,
+              : `translateX(calc(${CENTER_SHIFT_CSS} - 50%))`,
             transition: `transform ${SLIDE_DURATION}s ${EASE_CSS}`,
           }}
         >
           <div className="relative">
-            <div className="absolute inset-0 rounded-full bg-gradient-to-r from-primary to-accent blur-2xl opacity-30 animate-pulse" />
+            <div className="absolute -inset-2 rounded-full bg-gradient-to-tr from-emerald-500/25 via-teal-400/15 to-transparent blur-2xl opacity-80" />
             <img
               src={profilePic.src}
-              alt="Profile"
-              className="relative float-animation w-48 h-48 lg:w-64 lg:h-64 xl:w-72 xl:h-72 rounded-full border-4 border-primary glow-effect"
+              alt="Ethan Bonsall"
+              className="relative w-48 h-48 lg:w-60 lg:h-60 xl:w-72 xl:h-72 rounded-full object-cover border-2 border-emerald-500/60 glow-effect"
             />
           </div>
         </div>
 
         <div
-          className="relative z-10 max-w-[min(52%,36rem)]"
+          className="relative z-10 w-fit max-w-[min(58%,38rem)]"
           style={{
             transform: revealed
               ? "translateX(0)"
-              : `translateX(calc(50% - ${CENTER_SHIFT_VW}vw))`,
+              : `translateX(calc(50% - ${CENTER_SHIFT_CSS}))`,
             opacity: revealed ? 1 : 0,
-            transition: `transform ${SLIDE_DURATION}s ${EASE_CSS}, opacity 1.1s ease-out ${TEXT_FADE_DELAY}s`,
+            transition: `transform ${SLIDE_DURATION}s ${EASE_CSS}, opacity 1s ease-out ${TEXT_FADE_DELAY}s`,
           }}
         >
-          <div className="mb-2 lg:mb-3 text-primary text-sm lg:text-base xl:text-lg font-mono">
-            Software Developer
+          <div className="mb-2 text-primary text-sm lg:text-base font-mono tracking-wide">
+            Software Engineer
           </div>
-          <h1 className="text-3xl lg:text-4xl xl:text-5xl 2xl:text-6xl font-sans font-extrabold leading-tight">
-            <span className="text-text">Hello I&apos;m </span>
+
+          <h1 className="text-3xl lg:text-4xl xl:text-5xl font-sans font-extrabold tracking-tight leading-[1.1] lg:whitespace-nowrap">
+            <span className="text-text">Hello, I&apos;m </span>
             <span className="gradient-text">Ethan Bonsall</span>
           </h1>
-          <p className="text-[#e8e8e8]/70 text-base lg:text-lg xl:text-xl font-normal mt-3 lg:mt-4">
-            Full-Stack Developer | Data Engineer
-          </p>
-          <p className="text-[#e8e8e8]/70 text-sm lg:text-base xl:text-lg font-normal mt-2 lg:mt-3">
-            UNC Chapel Hill | 3.8 GPA | Computer Science | Data Science
+
+          <p className="text-text/60 text-xs lg:text-sm xl:text-[15px] font-mono mt-3">
+            UNC Chapel Hill &middot; 3.7 GPA &middot; Computer Science &amp; Data Science
           </p>
 
-          <div className="flex flex-wrap gap-4 lg:gap-6 xl:gap-8 mt-6 lg:mt-8">
-            <div className="glass-card px-5 py-3 lg:px-6 lg:py-4 rounded-xl text-center min-w-[100px]">
-              <div className="text-2xl lg:text-3xl xl:text-4xl font-bold gradient-text">
+          <div className="grid grid-cols-3 gap-3 lg:gap-4 mt-7 w-full">
+            <div className="glass-card px-4 py-3.5 rounded-xl text-center">
+              <div className="text-2xl lg:text-3xl font-bold gradient-text tabular-nums">
                 {stats.projects}+
               </div>
-              <div className="text-xs lg:text-sm text-text/70 mt-1 whitespace-nowrap">
+              <div className="text-xs text-text/65 mt-1 whitespace-nowrap">
                 Projects
               </div>
             </div>
-            <div className="glass-card px-5 py-3 lg:px-6 lg:py-4 rounded-xl text-center min-w-[100px]">
-              <div className="text-2xl lg:text-3xl xl:text-4xl font-bold gradient-text">
+            <div className="glass-card px-4 py-3.5 rounded-xl text-center">
+              <div className="text-2xl lg:text-3xl font-bold gradient-text tabular-nums">
                 {stats.experience}+
               </div>
-              <div className="text-xs lg:text-sm text-text/70 mt-1 whitespace-nowrap">
+              <div className="text-xs text-text/65 mt-1 whitespace-nowrap">
                 Years Experience
               </div>
             </div>
-            <div className="glass-card px-5 py-3 lg:px-6 lg:py-4 rounded-xl text-center min-w-[100px]">
-              <div className="text-2xl lg:text-3xl xl:text-4xl font-bold gradient-text">
+            <div className="glass-card px-4 py-3.5 rounded-xl text-center">
+              <div className="text-2xl lg:text-3xl font-bold gradient-text tabular-nums">
                 {stats.tech}+
               </div>
-              <div className="text-xs lg:text-sm text-text/70 mt-1 whitespace-nowrap">
+              <div className="text-xs text-text/65 mt-1 whitespace-nowrap">
                 Technologies
               </div>
             </div>
@@ -155,68 +140,61 @@ const Header = () => {
       {/* Mobile */}
       <div className="flex md:hidden h-full w-full flex-col items-center justify-center gap-6 px-6">
         <motion.div
-          initial={{ y: 28 }}
-          animate={{ y: revealed ? 0 : 28 }}
+          initial={{ y: 24 }}
+          animate={{ y: revealed ? 0 : 24 }}
           transition={{ duration: SLIDE_DURATION, ease: EASE }}
           className="relative shrink-0"
         >
-          <div className="absolute inset-0 rounded-full bg-gradient-to-r from-primary to-accent blur-2xl opacity-30 animate-pulse" />
+          <div className="absolute -inset-2 rounded-full bg-gradient-to-tr from-emerald-500/25 via-teal-400/15 to-transparent blur-xl opacity-80" />
           <img
             src={profilePic.src}
-            alt="Profile"
-            className="relative float-animation w-36 h-36 sm:w-44 sm:h-44 rounded-full border-4 border-primary glow-effect"
+            alt="Ethan Bonsall"
+            className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full object-cover border-2 border-emerald-500/60 glow-effect"
           />
         </motion.div>
 
         <motion.div
-          className="flex flex-col items-center text-center"
-          initial={{ opacity: 0, y: 36 }}
-          animate={
-            revealed
-              ? { opacity: 1, y: 0 }
-              : { opacity: 0, y: 36 }
-          }
+          className="flex flex-col items-center text-center max-w-md"
+          initial={{ opacity: 0, y: 28 }}
+          animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }}
           transition={{
             default: { duration: SLIDE_DURATION, ease: EASE },
-            opacity: { duration: 1.1, delay: TEXT_FADE_DELAY, ease: "easeOut" },
+            opacity: { duration: 1, delay: TEXT_FADE_DELAY, ease: "easeOut" },
           }}
         >
           <div className="mb-2 text-primary text-sm font-mono">
-            Software Developer
+            Software Engineer
           </div>
-          <h1 className="text-2xl sm:text-3xl font-sans font-extrabold leading-tight">
-            <span className="text-text">Hello I&apos;m </span>
+          <h1 className="text-2xl sm:text-3xl font-sans font-extrabold tracking-tight leading-tight">
+            <span className="text-text">Hello, I&apos;m </span>
             <span className="gradient-text">Ethan Bonsall</span>
           </h1>
-          <p className="text-[#e8e8e8]/70 text-sm sm:text-base font-normal mt-3">
-            Full-Stack Developer | Data Engineer
-          </p>
-          <p className="text-[#e8e8e8]/70 text-xs sm:text-sm font-normal mt-2">
-            UNC Chapel Hill | 3.8 GPA | Computer Science | Data Science
+          <p className="text-text/60 text-xs sm:text-sm font-mono mt-2.5">
+            UNC Chapel Hill &middot; 3.7 GPA &middot; CS &amp; Data Science
           </p>
 
-          <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mt-5">
-            <div className="glass-card px-4 py-2.5 rounded-lg text-center min-w-[88px]">
-              <div className="text-xl sm:text-2xl font-bold gradient-text">
+          <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mt-6">
+            <div className="glass-card px-4 py-2.5 rounded-xl text-center min-w-[88px]">
+              <div className="text-xl sm:text-2xl font-bold gradient-text tabular-nums">
                 {stats.projects}+
               </div>
-              <div className="text-[10px] sm:text-xs text-text/70 mt-0.5 whitespace-nowrap">
+              <div className="text-[11px] text-text/65 mt-0.5 whitespace-nowrap">
                 Projects
               </div>
             </div>
-            <div className="glass-card px-4 py-2.5 rounded-lg text-center min-w-[88px]">
-              <div className="text-xl sm:text-2xl font-bold gradient-text">
+            <div className="glass-card px-4 py-2.5 rounded-xl text-center min-w-[88px]">
+              <div className="text-xl sm:text-2xl font-bold gradient-text tabular-nums">
                 {stats.experience}+
               </div>
-              <div className="text-[10px] sm:text-xs text-text/70 mt-0.5 whitespace-nowrap">
+              <div className="text-[11px] text-text/65 mt-0.5 whitespace-nowrap">
                 Years Exp
               </div>
             </div>
-            <div className="glass-card px-4 py-2.5 rounded-lg text-center min-w-[88px]">
-              <div className="text-xl sm:text-2xl font-bold gradient-text">
+            <div className="glass-card px-4 py-2.5 rounded-xl text-center min-w-[88px]">
+              <div className="text-xl sm:text-2xl font-bold gradient-text tabular-nums">
                 {stats.tech}+
               </div>
-              <div className="text-[10px] sm:text-xs text-text/70 mt-0.5 whitespace-nowrap">
+              <div className="text-[11px] text-text/65 mt-0.5 whitespace-nowrap">
                 Technologies
               </div>
             </div>

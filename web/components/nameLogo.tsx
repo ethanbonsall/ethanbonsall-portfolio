@@ -1,8 +1,14 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
-export default function nameLogo() {
+export default function NameLogo() {
   return (
-    <div className="px-1 py-[4px] md:px-2 md:py-[10px] items-center rounded-xl justify-items-center border-2 text-sans font-extrabold text-2xl md:text-3xl lg:text-4xl">
-      <a href="/#home">EB</a>
-    </div>
+    <a
+      href="/#home"
+      aria-label="Ethan Bonsall Home"
+      className="group relative inline-flex items-center justify-center h-9 px-3 rounded-xl border border-white/15 bg-white/[0.04] hover:border-emerald-400/50 hover:bg-emerald-500/10 transition-all duration-200"
+    >
+      <span className="font-sans font-bold tracking-tight text-base sm:text-lg text-text group-hover:text-white transition-colors">
+        E<span className="text-primary">B</span>
+      </span>
+    </a>
   );
 }

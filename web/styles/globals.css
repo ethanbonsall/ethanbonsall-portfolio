@@ -43,12 +43,12 @@
   border-width: 3px;
 }
 
-button {
+.retro-window button {
   font-weight: bold;
   text-transform: uppercase;
 }
 
-button:active {
+.retro-window button:active {
   transform: translateY(2px);
   box-shadow: none;
 }
@@ -102,80 +102,66 @@ html {
 
 /* Gradient text effect */
 .gradient-text {
-  background: linear-gradient(90deg, #10b981, #14b8a6, #06b6d4);
+  background: linear-gradient(120deg, #34d399 0%, #10b981 45%, #2dd4bf 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Glass card effect */
+/* Modern elevated surface */
 .glass-card {
-  background: rgba(26, 26, 26, 0.7);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(16, 185, 129, 0.1);
-  transition: all 0.3s ease;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.035) 0%,
+    rgba(255, 255, 255, 0.015) 100%
+  );
+  background-color: rgba(18, 18, 20, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 24px -8px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease,
+    background-color 0.25s ease;
 }
 
 .glass-card:hover {
-  background: rgba(26, 26, 26, 0.9);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  transform: translateY(-5px);
-  box-shadow: 0 10px 40px rgba(16, 185, 129, 0.2);
-}
-
-/* Project cards: hover float + glow (no image scale) */
-@keyframes project-hover-float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
+  background-color: rgba(22, 24, 26, 0.88);
+  border-color: rgba(16, 185, 129, 0.35);
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 32px -12px rgba(0, 0, 0, 0.7),
+    0 0 28px -8px rgba(16, 185, 129, 0.18);
 }
 
 .project-card:hover {
-  transform: none;
-  animation: project-hover-float 2.4s ease-in-out infinite;
-  border-color: rgba(16, 185, 129, 0.45);
+  transform: translateY(-4px);
+  border-color: rgba(16, 185, 129, 0.42);
   box-shadow:
-    0 0 24px rgba(16, 185, 129, 0.35),
-    0 8px 28px rgba(16, 185, 129, 0.22);
+    0 18px 40px -14px rgba(0, 0, 0, 0.75),
+    0 0 32px -8px rgba(16, 185, 129, 0.24);
 }
 
 /* Glow effect */
 .glow-effect {
-  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+  box-shadow:
+    0 0 0 1px rgba(16, 185, 129, 0.2),
+    0 12px 40px -10px rgba(16, 185, 129, 0.35);
 }
 
 .glow-effect:hover {
-  box-shadow: 0 0 30px rgba(16, 185, 129, 0.5);
+  box-shadow:
+    0 0 0 1px rgba(16, 185, 129, 0.35),
+    0 16px 48px -10px rgba(16, 185, 129, 0.48);
 }
 
-/* Navbar pill glow */
+/* Navbar pill elevation */
 .navbar-pill-glow {
-  box-shadow: 
-    0 0 20px rgba(16, 185, 129, 0.3),
-    0 0 40px rgba(16, 185, 129, 0.2),
-    0 4px 20px rgba(0, 0, 0, 0.3);
-  animation: navbarPulse 3s ease-in-out infinite;
+  box-shadow:
+    0 10px 32px -10px rgba(0, 0, 0, 0.75),
+    0 0 24px -8px rgba(16, 185, 129, 0.22);
 }
 
-@keyframes navbarPulse {
-  0%, 100% {
-    box-shadow: 
-      0 0 20px rgba(16, 185, 129, 0.3),
-      0 0 40px rgba(16, 185, 129, 0.2),
-      0 4px 20px rgba(0, 0, 0, 0.3);
-  }
-  50% {
-    box-shadow: 
-      0 0 30px rgba(16, 185, 129, 0.4),
-      0 0 60px rgba(16, 185, 129, 0.3),
-      0 4px 25px rgba(0, 0, 0, 0.4);
-  }
-}
-
-/* Animated gradient background */
+/* Animated subtle ambient background */
 @keyframes gradient {
   0% {
     background-position: 0% 50%;
@@ -189,9 +175,10 @@ html {
 }
 
 .animated-gradient {
-  background: linear-gradient(-45deg, #0a0a0a, #1a1a1a, #0f1f1a, #0a0a0a);
-  background-size: 400% 400%;
-  animation: gradient 15s ease infinite;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(16, 185, 129, 0.14), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 85% 20%, rgba(20, 184, 166, 0.08), transparent 70%),
+    #0a0a0b;
 }
 
 /* Counter animation */
@@ -231,12 +218,10 @@ html {
   animation: shimmer 3s infinite;
 }
 
-/* Tech grid pattern */
+/* Subtle dot-grid pattern */
 .tech-grid {
-  background-image: 
-    linear-gradient(rgba(16, 185, 129, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
-  background-size: 50px 50px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 /* Floating animation */
